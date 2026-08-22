@@ -47,6 +47,8 @@
   @keyframes csGoalTextPop { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-9deg);} 55%{opacity:1;transform:translate(-50%,-50%) scale(1.16) rotate(-2deg);} 70%{transform:translate(-50%,-50%) scale(.95) rotate(-2deg);} 100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg);} }
   @keyframes csPanelIn { 0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg);} 55%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(1deg);} 100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg);} }
   @keyframes csFadeOut { 0%{opacity:1;} 100%{opacity:0;} }
+  @keyframes csGoalMin { 0%{opacity:0;transform:translate(-50%,-46%);} 100%{opacity:1;transform:translate(-50%,-50%);} }
+  @media (hover: hover) and (pointer: fine) { [data-cursorfx], [data-cursorfx] * { cursor: none !important; } [data-cursorfx] input, [data-cursorfx] textarea { cursor: text !important; } }
   /* ZA WARUDO — the whole world is frozen: nothing animates, transitions, or reacts */
   [data-zw-frozen] *, [data-zw-frozen] *::before, [data-zw-frozen] *::after { animation-play-state: paused !important; }
   [data-zw-frozen] *:not([data-zw]):not([data-zw] *) { transition: none !important; }
@@ -57,6 +59,33 @@
   ::-webkit-scrollbar-thumb { background: #262626; border: 3px solid #0a0a0a; }
   ::-webkit-scrollbar-thumb:hover { background: #f4f4f4; }
   image-slot { --is-bg: transparent; }
+
+  /* ---------- mobile / narrow-viewport layout ---------- */
+  @media (max-width: 900px) {
+    /* tighten container gutters */
+    div[style*="max-width: 1320px"] { padding-left: 20px !important; padding-right: 20px !important; }
+    /* collapse every two-column grid to a single stacked column */
+    [data-hero-grid] { grid-template-columns: 1fr !important; gap: 10px !important; }
+    [data-manga-grid], [data-proc-grid] { grid-template-columns: 1fr !important; gap: 34px !important; }
+    [data-proj-row] { grid-template-columns: 1fr !important; gap: 26px !important; }
+    div[style*="grid-template-columns: 150px 1fr"] { grid-template-columns: 1fr !important; gap: 8px !important; }
+    /* trim oversized vertical section padding on phones */
+    section:not(#home) { padding-top: 74px !important; padding-bottom: 74px !important; }
+    /* right-aligned side notes / descriptions read better left-aligned when stacked */
+    [style*="text-align: right"] { text-align: left !important; }
+    /* hero: contain the chainsaw art so it no longer overflows the screen */
+    #home { min-height: auto !important; padding: 76px 0 60px !important; }
+    [data-hero-grid] > div:last-child { max-width: 440px; width: 100%; margin: 8px auto 0; }
+    [data-parallax] { transform: none !important; }
+    #hero-chainsaw { width: 100% !important; margin: 0 !important; }
+  }
+  @media (max-width: 480px) {
+    #home h1 { font-size: 60px !important; }
+    div[style*="max-width: 1320px"] { padding-left: 16px !important; padding-right: 16px !important; }
+    [data-caprow] { grid-template-columns: 28px 1fr !important; gap: 14px !important; padding-left: 4px !important; padding-right: 4px !important; }
+    /* capability name/description stack cleanly instead of squeezing side-by-side */
+    [data-capdesc] { max-width: none !important; }
+  }
 </style>
 </helmet>
 <div ref="{{ rootRef }}" style="min-height: 100vh; background: #0a0a0a; color: #f4f4f4; position: relative; overflow-x: hidden;">
@@ -73,18 +102,14 @@
 
   <header style="position: sticky; top: 0; z-index: 60; background: #0a0a0a; border-bottom: 1px solid rgba(255,255,255,0.1);">
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
-      <a href="#home" data-cursor="TOP" style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: -0.03em; text-decoration: none; color: #f4f4f4; display: inline-flex; align-items: center; gap: 8px;">kometa<span style="width: 6px; height: 6px; background: #f4f4f4;"></span></a>
       <nav style="display: none; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px;" data-nav>
         <a href="#home" style="padding: 7px 12px; text-decoration: none; color: #888; transition: color .2s;" style-hover="color: #f4f4f4;">home</a>
-        <a href="#about" style="padding: 7px 12px; text-decoration: none; color: #888; transition: color .2s;" style-hover="color: #f4f4f4;">about</a>
         <a href="#work" style="padding: 7px 12px; text-decoration: none; color: #888; transition: color .2s;" style-hover="color: #f4f4f4;">work</a>
+        <a href="#about" style="padding: 7px 12px; text-decoration: none; color: #888; transition: color .2s;" style-hover="color: #f4f4f4;">about</a>
         <a href="#contact" style="padding: 7px 12px; text-decoration: none; color: #888; transition: color .2s;" style-hover="color: #f4f4f4;">contact</a>
       </nav>
-      <div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #888;">
-        <button onClick="{{ openPalette }}" data-cursor="SEARCH" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid rgba(255,255,255,0.16); color: #9a9a9a; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 6px 10px; cursor: pointer; transition: border-color .2s, color .2s;" style-hover="border-color: rgba(255,255,255,0.5); color: #f4f4f4;">jump to<span style="border: 1px solid rgba(255,255,255,0.22); padding: 1px 5px; color: #f4f4f4;">/</span></button>
-        <button onClick="{{ toggleMute }}" data-cursor="{{ muteLabel }}" title="toggle sound effects" style="background: transparent; border: 1px solid rgba(255,255,255,0.16); color: #9a9a9a; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 6px 9px; cursor: pointer; transition: border-color .2s, color .2s; min-width: 42px;" style-hover="border-color: rgba(255,255,255,0.5); color: #f4f4f4;">{{ soundIcon }}</button>
-        <span style="display: none; align-items: center; gap: 7px; letter-spacing: 0.08em;" data-avail><span style="width: 7px; height: 7px; background: #f4f4f4; border-radius: 50%;"></span>OPEN</span>
-        <span style="display: none; color: #555; font-variant-numeric: tabular-nums;" data-clock>{{ time }}</span>
+      <div style="display: flex; align-items: center; gap: 20px; font-family: 'Archivo', sans-serif; font-size: 13px; color: #888;">
+        <button onClick="{{ openPalette }}" data-cursor="SEARCH" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; color: #8f8f8f; font-family: 'Archivo', sans-serif; font-size: 13px; padding: 6px 2px; cursor: pointer; transition: color .2s;" style-hover="color: #f4f4f4;">jump to<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6f6f6f; background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 3px;">/</span></button>
       </div>
     </div>
   </header>
@@ -118,29 +143,20 @@
     </div>
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px; position: relative; z-index: 10; width: 100%; display: grid; grid-template-columns: 1fr 1.02fr; gap: 24px; align-items: center;" data-hero-grid>
       <div>
-        <div style="display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 30px;">
-          <span style="display: inline-flex; align-items: center; gap: 7px;"><span style="width: 7px; height: 7px; background: #f4f4f4; border-radius: 50%;"></span>Open for work</span>
-          <span style="color: #3a3a3a;">/</span>
-          <span>Roblox systems dev</span>
-          <span style="color: #3a3a3a;">/</span>
-          <span>since 2019</span>
-        </div>
-
         <h1 style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(72px, 13.5vw, 200px); line-height: 0.82; letter-spacing: -0.055em; margin: 0; color: #f6f6f6; white-space: nowrap;"><span style="display: inline-block; transition: transform .32s cubic-bezier(.34,1.56,.64,1);" style-hover="transform: translateY(-18px) rotate(-7deg);">k</span><span style="display: inline-block; transition: transform .32s cubic-bezier(.34,1.56,.64,1);" style-hover="transform: translateY(-18px) rotate(6deg);">o</span><span style="display: inline-block; transition: transform .32s cubic-bezier(.34,1.56,.64,1);" style-hover="transform: translateY(-18px) rotate(-5deg);">m</span><span style="display: inline-block; transition: transform .32s cubic-bezier(.34,1.56,.64,1);" style-hover="transform: translateY(-18px) rotate(7deg);">e</span><span style="display: inline-block; transition: transform .32s cubic-bezier(.34,1.56,.64,1);" style-hover="transform: translateY(-18px) rotate(-6deg);">t</span><span style="display: inline-block; transition: transform .32s cubic-bezier(.34,1.56,.64,1);" style-hover="transform: translateY(-18px) rotate(5deg);">a</span></h1>
 
-        <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: clamp(20px, 2.9vw, 34px); letter-spacing: -0.02em; color: #cfcfcf; margin: 22px 0 0;">I build <span ref="{{ heroWordRef }}" style="color: #f4f4f4; border-bottom: 3px solid rgba(255,255,255,0.35);">combat systems</span><span style="display: inline-block; width: 0.5ch; height: 1em; background: #f6f6f6; margin-left: 4px; vertical-align: -3px; animation: blink 1.1s step-end infinite;"></span> for Roblox</div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: clamp(20px, 2.9vw, 34px); letter-spacing: -0.02em; color: #cfcfcf; margin: 22px 0 0;">I build <span ref="{{ heroWordRef }}" style="color: #f4f4f4; border-bottom: 3px solid rgba(255,255,255,0.35);">combat</span><span style="display: inline-block; width: 0.5ch; height: 1em; background: #f6f6f6; margin-left: 4px; vertical-align: -3px; animation: blink 1.1s step-end infinite;"></span> for Roblox</div>
 
-        <p style="font-size: clamp(15px, 1.5vw, 17px); line-height: 1.62; color: #a2a2a2; max-width: 460px; margin: 26px 0 34px; font-weight: 500;">Hey, I'm kometa. I've been scripting on Roblox for over 5 years. Most of my work is the backend that games run on: combat, physics, anti-cheat, and full game loops. I keep everything modular and readable, so it's easy to maintain and hand off later.</p>
+        <p style="font-size: clamp(15px, 1.5vw, 17px); line-height: 1.62; color: #a2a2a2; max-width: 460px; margin: 26px 0 34px; font-weight: 500;">Hey, I'm kometa. I've been scripting on Roblox for over 5 years now. Combat, physics, anti-cheat, UI, backend or a full game from scratch, i can pretty much build whatever your game needs. I keep everything modular and readable so its easy to maintain and hand off later.</p>
 
         <div style="display: flex; gap: 36px; margin-bottom: 40px; flex-wrap: wrap;">
           <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-count="5">5</span>+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">YEARS SCRIPTING</div></div>
           <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">$<span data-count="20">20</span></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">PER HOUR</div></div>
-          <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-count="12">12</span></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">SYSTEMS SHIPPED</div></div>
+          <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-count="15">15</span>+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">PROJECTS SHIPPED</div></div>
         </div>
 
         <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
           <a href="https://discord.com/users/983737321713172520" target="_blank" rel="noopener noreferrer" data-magnetic="0.35" data-cursor="OPEN ↗" style="background: #f4f4f4; color: #0a0a0a; padding: 15px 24px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12.5px; letter-spacing: 0.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s;" style-hover="transform: translate(-3px,-3px); box-shadow: 6px 6px 0 rgba(255,255,255,0.22);">MESSAGE ME ON DISCORD <span>→</span></a>
-          <a href="#work" data-cursor="SCROLL" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #c8c8c8; text-decoration: none; padding: 4px 2px; border-bottom: 1px solid rgba(255,255,255,0.28);" style-hover="border-color: #f4f4f4; color: #f4f4f4;">see the work ↓</a>
         </div>
       </div>
 
@@ -148,7 +164,7 @@
         <div data-parallax style="position: relative; transform: translateX(4%);">
           <div data-chainsaw-wrap style="position: relative; animation: sway 6s ease-in-out infinite; transform-origin: 50% 42%; will-change: transform;">
             <div aria-hidden="true" style="position: absolute; left: 69%; top: 40%; width: 78%; aspect-ratio: 1/1; transform: translate(-50%,-50%); pointer-events: none; z-index: 0;">
-              <div data-speedlines style="position: absolute; inset: -130%; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.09) 0deg 0.55deg, transparent 0.55deg 3.1deg); border-radius: 50%; -webkit-mask-image: radial-gradient(circle, transparent 21%, #000 31%, #000 47%, transparent 63%); mask-image: radial-gradient(circle, transparent 21%, #000 31%, #000 47%, transparent 63%); animation: spin 120s linear infinite; opacity: 0.62; transition: opacity .5s;"></div>
+              
               <div style="position: absolute; inset: -20%; background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 66%); animation: glowPulse 6.5s ease-in-out infinite;"></div>
             </div>
             <img id="hero-chainsaw" src="chainsaw.png" alt="chainsaw devil" data-cursor="REV IT" draggable="false" style="position: relative; z-index: 1; display: block; width: 146%; margin-top: -8%; margin-left: -4%; margin-right: -38%; cursor: pointer; user-select: none; -webkit-user-drag: none; -webkit-mask-image: linear-gradient(180deg, #000 64%, transparent 97%), linear-gradient(90deg, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 64%, transparent 97%), linear-gradient(90deg, #000 88%, transparent 100%); mask-composite: intersect; will-change: transform; transition: filter .3s;" style-hover="filter: brightness(1.12) contrast(1.05);">
@@ -158,143 +174,14 @@
     </div>
   </section>
 
-  <section id="about" style="padding: 108px 0 96px; position: relative;">
-    <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px;">
-      <div data-reveal="up" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px; flex-wrap: wrap;">
-        <div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 14px;">001 / about</div>
-          <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 62px); letter-spacing: -0.03em; margin: 0; color: #f4f4f4;" data-scramble>How I got here</h2>
-        </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #777; max-width: 260px; text-align: right; line-height: 1.6;">the short version of how i got into this.</div>
-      </div>
-
-      <div style="max-width: 900px; margin-bottom: 100px;">
-        <div data-reveal="up" style="display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1);">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #f4f4f4;">~2019, AGE 10</div>
-          <div>
-            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; margin: 0 0 10px; color: #f4f4f4;">Started with exploiting</h3>
-            <p style="font-size: 15px; line-height: 1.66; color: #9a9a9a; margin: 0; max-width: 560px;">I got into coding through exploiting, because I didn't want to pay money for scripts, so I figured I'd be better off learning how to make them myself. I got Synapse X for my birthday.</p>
-          </div>
-        </div>
-        <div data-reveal="up" style="display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1);">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #f4f4f4;">A FEW YRS LATER</div>
-          <div>
-            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; margin: 0 0 10px; color: #f4f4f4;">Moving to game dev</h3>
-            <p style="font-size: 15px; line-height: 1.66; color: #9a9a9a; margin: 0; max-width: 560px;">When Roblox rolled out Byfron and Synapse X got discontinued, I started moving to game dev. Exploits are still around, but every public one is detected now, and I decided it wasn't worth the hassle.</p>
-          </div>
-        </div>
-        <div data-reveal="up" style="display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #f4f4f4;">NOW</div>
-          <div>
-            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; margin: 0 0 10px; color: #f4f4f4;">Where I'm at now</h3>
-            <p style="font-size: 15px; line-height: 1.66; color: #9a9a9a; margin: 0; max-width: 560px;">These days I code custom systems for other people's games (or my own). Everything sits on a modular framework, cause it looks nice and it's easy to work with.</p>
-          </div>
-        </div>
-      </div>
-
-      <div data-reveal="up" data-manga-grid style="display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 60px; align-items: center; margin: 4px 0 108px;">
-        <div style="display: flex; justify-content: center;">
-          <div data-zw-panel data-cursor="時よ止まれ" style="position: relative; width: 100%; max-width: 340px; cursor: pointer; transform: rotate(-1.5deg); transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease;" style-hover="transform: rotate(0deg) scale(1.035) translateY(-6px); box-shadow: 0 26px 64px rgba(0,0,0,0.6);">
-            <div data-zw-gogo-badge style="position: absolute; top: -18px; left: -12px; z-index: 3; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 28px; color: #f4f4f4; text-shadow: 2px 2px 0 #0a0a0a; opacity: 0; transform: translateY(10px) rotate(-8deg); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.8,.2,1); pointer-events: none;">ゴゴゴ</div>
-            <div style="position: absolute; inset: 0; transform: translate(11px, 13px); background: #000;"></div>
-            <div style="position: relative; background: #f4f4f4; padding: 8px 8px 0; border: 2px solid #0a0a0a;">
-              <div style="position: relative; overflow: hidden; border: 1.5px solid #0a0a0a; background: #f4f4f4;">
-                <img src="manga1.jpg" alt="manga panel" draggable="false" style="display: block; width: 100%; aspect-ratio: 3 / 3.7; object-fit: cover; object-position: center 22%; user-select: none; -webkit-user-drag: none; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .4s ease;">
-                <div style="position: absolute; left: 0; bottom: 0; background: #0a0a0a; color: #f4f4f4; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; padding: 5px 10px;">時よ止まれ</div>
-              </div>
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; color: #0a0a0a;">
-                <span>PANEL 01</span>
-                <span style="opacity: 0.55;">CLICK TO STOP TIME</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="position: relative;">
-          <div aria-hidden="true" style="position: absolute; top: -40px; right: 0; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(60px, 11vw, 150px); line-height: 0.8; color: rgba(255,255,255,0.04); letter-spacing: -0.04em; pointer-events: none; writing-mode: horizontal-tb;">ザ・ワールド</div>
-          <div style="position: relative;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 16px;">✦ / the world</div>
-            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.025em; margin: 0 0 16px; color: #f4f4f4;">Diego Brando</h3>
-            <p style="font-size: 14.5px; line-height: 1.62; color: #9a9a9a; margin: 0; max-width: 420px;">One of my favorite characters and one of my favorite panels yes i've read sbr im not larping</p>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 60px; align-items: center;" data-proc-grid>
-        <div data-reveal="left">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 16px;">The process</div>
-          <h3 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.025em; margin: 0 0 16px; color: #f4f4f4;" data-scramble>how a project usually goes</h3>
-          <p style="font-size: 14.5px; line-height: 1.62; color: #9a9a9a; margin: 0;">nothing complicated. we work out what you need, i build it, you get everything, and i'm around afterward if something needs fixing.</p>
-        </div>
-        <div data-reveal="right" style="display: grid; gap: 1px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1);">
-          <div style="background: #0a0a0a; padding: 26px 28px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
-            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">01</div>
-            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">Understand</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">we talk through what you're going for. i ask a lot of questions up front so i build the right thing the first time.</p></div>
-          </div>
-          <div style="background: #0a0a0a; padding: 26px 28px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
-            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">02</div>
-            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">Build</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">i write everything modular and commented, so another dev can pick it up later without any trouble.</p></div>
-          </div>
-          <div style="background: #0a0a0a; padding: 26px 28px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
-            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">03</div>
-            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">Deliver</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">You get everything: scripts, models, and UI. If something breaks down the line, just message me and I'll fix it.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding: 110px 0; position: relative; background: #0a0a0a; color: #f4f4f4; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.1);">
-    <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px; position: relative; z-index: 2;">
-      <div data-reveal="up" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px; flex-wrap: wrap;">
-        <div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 14px;">002 / capabilities</div>
-          <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 62px); letter-spacing: -0.03em; margin: 0; color: #f4f4f4;" data-scramble>What I build</h2>
-        </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #777; text-align: right; max-width: 280px; line-height: 1.6;">a range of systems i've built over the years.</div>
-      </div>
-
-      <div data-reveal="up">
-        <sc-for list="{{ systems }}" as="sys" hint-placeholder-count="9">
-          <div data-cursor="{{ sys.num }}" data-caprow style="display: grid; grid-template-columns: 54px 1fr; gap: 22px; align-items: center; padding: 22px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); background: transparent; transition: background .22s, padding-left .22s;">
-            <span data-capnum style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7a7a7a; transition: color .22s;">{{ sys.num }}</span>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
-              <span data-capname style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: clamp(20px, 2.5vw, 30px); letter-spacing: -0.02em; color: #f4f4f4; transition: color .22s;">{{ sys.name }}</span>
-              <span data-capdesc style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8f8f8f; max-width: 380px; text-align: right; line-height: 1.5; transition: color .22s;">{{ sys.description }}</span>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-
-      <div data-reveal="up" style="margin-top: 68px;">
-        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a8a8a;">the toolbox</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #666;">the stack</div>
-        </div>
-        <div data-chipbox style="position: relative; height: 240px; border: 1px solid rgba(255,255,255,0.12); background: #0c0c0c; overflow: hidden; touch-action: none;">
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Luau</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Server ↔ Client</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">DataStores</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">RemoteEvents</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Module scripts</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Replication</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #0a0a0a; background: #f4f4f4; border: 1px solid #f4f4f4; padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;"><span style="color: #0a0a0a;">Anti-cheat</span></span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Custom physics</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">OOP</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Profiling</span>
-          <span data-chip style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: #f4f4f4; background: #141414; border: 1px solid rgba(255,255,255,0.18); padding: 8px 13px; cursor: grab; user-select: none; white-space: nowrap; will-change: transform;">Editable meshes</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="work" style="padding: 110px 0; position: relative;">
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px;">
       <div data-reveal="up" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px; flex-wrap: wrap;">
         <div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 14px;">003 / selected work</div>
-          <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 62px); letter-spacing: -0.03em; margin: 0; color: #f4f4f4;" data-scramble>What I've shipped</h2>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13.5px; color: #8f8f8f; margin-bottom: 12px; transform: rotate(-1.1deg); transform-origin: left center;">start here ↘</div>
+          <h2 style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(40px, 6.2vw, 78px); letter-spacing: -0.04em; line-height: 0.94; margin: 0; color: #f4f4f4;" data-scramble>what i’ve actually made</h2>
         </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #777;">{{ shownCount }} / {{ totalCount }} SHOWN</div>
+        <div style="font-family: 'Archivo', sans-serif; font-size: 14px; color: #777; padding-bottom: 6px;">videos, not screenshots. hit play.</div>
       </div>
 
       <div data-reveal="up" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;">
@@ -337,21 +224,133 @@
     </div>
   </section>
 
+  <section style="padding: 110px 0; position: relative; background: #0a0a0a; color: #f4f4f4; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px; position: relative; z-index: 2;">
+      <div data-reveal="up" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px; flex-wrap: wrap; flex-direction: row-reverse;">
+        <div style="text-align: right;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13.5px; color: #8f8f8f; margin-bottom: 12px; transform: rotate(0.9deg);">✦ the full list</div>
+          <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 62px); letter-spacing: -0.03em; margin: 0; color: #f4f4f4;" data-scramble>things i can make</h2>
+        </div>
+        <div style="font-family: 'Archivo', sans-serif; font-size: 14px; color: #777; max-width: 280px; line-height: 1.55; padding-bottom: 4px;">dont see it here? ask anyway, i’ve probably done something close</div>
+      </div>
+
+      <div data-reveal="up">
+        <sc-for list="{{ systems }}" as="sys" hint-placeholder-count="9">
+          <div data-cursor="{{ sys.num }}" data-caprow style="display: grid; grid-template-columns: 54px 1fr; gap: 22px; align-items: center; padding: 22px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); background: transparent; transition: background .22s, padding-left .22s;">
+            <span data-capnum style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7a7a7a; transition: color .22s;">{{ sys.num }}</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+              <span data-capname style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: clamp(20px, 2.5vw, 30px); letter-spacing: -0.02em; color: #f4f4f4; transition: color .22s;">{{ sys.name }}</span>
+              <span data-capdesc style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8f8f8f; max-width: 380px; text-align: right; line-height: 1.5; transition: color .22s;">{{ sys.description }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" style="padding: 108px 0 96px; position: relative;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px;">
+      <div data-reveal="up" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 22px; flex-wrap: wrap;">
+        <div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13.5px; color: #8f8f8f; margin-bottom: 12px; transform: rotate(-1.4deg); transform-origin: left center;">okay but who am i</div>
+          <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 62px); letter-spacing: -0.03em; margin: 0; color: #f4f4f4;" data-scramble>how i started</h2>
+        </div>
+        <div style="font-family: 'Archivo', sans-serif; font-size: 14px; color: #777; max-width: 260px; text-align: right; line-height: 1.55; padding-bottom: 4px; transform: rotate(1.1deg);">the short version. it starts badly</div>
+      </div>
+
+      <div style="max-width: 900px; margin-bottom: 100px;">
+        <div data-reveal="up" style="display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #f4f4f4;">~2019, AGE 10</div>
+          <div>
+            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; margin: 0 0 10px; color: #f4f4f4;">Started with exploiting</h3>
+            <p style="font-size: 15px; line-height: 1.66; color: #9a9a9a; margin: 0; max-width: 560px;">I got into coding through exploiting because I didn't want to pay money for scripts, so I figured I'd be better off learning how to make them myself. I got Synapse X for my birthday.</p>
+          </div>
+        </div>
+        <div data-reveal="up" style="display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #f4f4f4;">A FEW YRS LATER</div>
+          <div>
+            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; margin: 0 0 10px; color: #f4f4f4;">Moving to game dev</h3>
+            <p style="font-size: 15px; line-height: 1.66; color: #9a9a9a; margin: 0; max-width: 560px;">When Roblox rolled out Byfron and Synapse X got discontinued I started moving into game dev. Exploits are still around but every public one is detected now, so i figured it wasn't worth the hassle.</p>
+          </div>
+        </div>
+        <div data-reveal="up" style="display: grid; grid-template-columns: 150px 1fr; gap: 34px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #f4f4f4;">NOW</div>
+          <div>
+            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; margin: 0 0 10px; color: #f4f4f4;">Where I'm at now</h3>
+            <p style="font-size: 15px; line-height: 1.66; color: #9a9a9a; margin: 0; max-width: 560px;">These days I take on all kinds of scripting for other people's games (or my own), gameplay, backend, frontend, whatever's needed. I keep everything modular cause it looks nice and its easy to work with.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIEGO BRANDO / timestop panel — hidden for now, keeping the code
+      <div data-reveal="up" data-manga-grid style="display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 60px; align-items: center; margin: 4px 0 108px;">
+        <div style="display: flex; justify-content: center;">
+          <div data-zw-panel data-cursor="時よ止まれ" style="position: relative; width: 100%; max-width: 340px; cursor: pointer; transform: rotate(-1.5deg); transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease;" style-hover="transform: rotate(0deg) scale(1.035) translateY(-6px); box-shadow: 0 26px 64px rgba(0,0,0,0.6);">
+            <div data-zw-gogo-badge style="position: absolute; top: -18px; left: -12px; z-index: 3; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 28px; color: #f4f4f4; text-shadow: 2px 2px 0 #0a0a0a; opacity: 0; transform: translateY(10px) rotate(-8deg); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.8,.2,1); pointer-events: none;">ゴゴゴ</div>
+            <div style="position: absolute; inset: 0; transform: translate(11px, 13px); background: #000;"></div>
+            <div style="position: relative; background: #f4f4f4; padding: 8px 8px 0; border: 2px solid #0a0a0a;">
+              <div style="position: relative; overflow: hidden; border: 1.5px solid #0a0a0a; background: #f4f4f4;">
+                <img src="manga1.jpg" alt="manga panel" draggable="false" style="display: block; width: 100%; aspect-ratio: 3 / 3.7; object-fit: cover; object-position: center 22%; user-select: none; -webkit-user-drag: none; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .4s ease;">
+                <div style="position: absolute; left: 0; bottom: 0; background: #0a0a0a; color: #f4f4f4; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; padding: 5px 10px;">時よ止まれ</div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; color: #0a0a0a;">
+                <span>PANEL 01</span>
+                <span style="opacity: 0.55;">CLICK TO STOP TIME</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="position: relative;">
+          <div aria-hidden="true" style="position: absolute; top: -40px; right: 0; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(60px, 11vw, 150px); line-height: 0.8; color: rgba(255,255,255,0.04); letter-spacing: -0.04em; pointer-events: none; writing-mode: horizontal-tb;">ザ・ワールド</div>
+          <div style="position: relative;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 16px;">✦ / the world</div>
+            <h3 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.025em; margin: 0 0 16px; color: #f4f4f4;">Diego Brando</h3>
+            <p style="font-size: 14.5px; line-height: 1.62; color: #9a9a9a; margin: 0; max-width: 420px;">One of my favorite characters and one of my favorite panels yes i've read sbr im not larping</p>
+          </div>
+        </div>
+      </div>
+      -->
+
+      <div style="display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 60px; align-items: center;" data-proc-grid>
+        <div data-reveal="left">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13.5px; color: #8f8f8f; margin-bottom: 14px; transform: rotate(1.2deg); transform-origin: left center;">how it goes, roughly</div>
+          <h3 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.025em; margin: 0 0 16px; color: #f4f4f4;" data-scramble>working with me</h3>
+          <p style="font-size: 14.5px; line-height: 1.62; color: #9a9a9a; margin: 0 0 18px;">usually theres no paperwork. its a discord dm, a price we both agree on, and then i go build the thing. if its a big project though, im happy to sign a contract.</p>
+          <p style="font-size: 14.5px; line-height: 1.62; color: #9a9a9a; margin: 0; padding-left: 16px; border-left: 2px solid rgba(255,255,255,0.18);">one thing though, i only write code. models, animations, ui art and sound have to be provided. if you dont have them yet ill throw in rough placeholders so everything works and you can swap them out later, but dont expect them to look good.</p>
+        </div>
+        <div data-reveal="right" style="display: grid; gap: 1px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1);">
+          <div style="background: #0a0a0a; padding: 26px 28px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">01</div>
+            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">you dm me</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">tell me what the game is and what you need done. i’ll ask about your deadline and how much youre looking to spend. if i dont think i can do it well ill say so instead of taking your money.</p></div>
+          </div>
+          <div style="background: #0a0a0a; padding: 26px 28px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">02</div>
+            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">we settle on a price</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">$20/hr, or a flat number if the scope is obvious. some of it upfront, the rest when its done. i dont do rev share.</p></div>
+          </div>
+          <div style="background: #0a0a0a; padding: 26px 28px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">03</div>
+            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">i script it</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">you get clips or a test place while im working so nothing is a surprise at the end. everything modular and commented, so whoever opens it next isnt lost.</p></div>
+          </div>
+          <div style="background: #0a0a0a; padding: 22px 28px 30px; display: flex; gap: 22px; align-items: baseline; transition: background .25s;" style-hover="background: #101010;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">04</div>
+            <div><h4 style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #f4f4f4;">then its yours</h4><p style="font-size: 13.5px; line-height: 1.6; color: #8e8e8e; margin: 0;">you get the scripts and the place file, everything i wrote. if something breaks in two months just message me, im not going to charge you to fix my own bug.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" style="padding: 140px 0; position: relative; background: #0c0c0c; border-top: 1px solid rgba(255,255,255,0.1); overflow: hidden;">
     <div style="position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 74px 74px; -webkit-mask-image: radial-gradient(ellipse at 30% 60%, #000 4%, transparent 60%); mask-image: radial-gradient(ellipse at 30% 60%, #000 4%, transparent 60%);"></div>
     <canvas data-sphere-canvas style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></canvas>
     <div data-sphere-hit data-cursor="IMPACT: MAGNUS" style="position: absolute; border-radius: 50%; transform: translate(-50%, -50%); z-index: 6; cursor: pointer;"></div>
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px; position: relative; z-index: 2;">
-      <div data-reveal="up" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 24px;">004 / contact</div>
-      <h2 data-reveal="up" style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(46px, 8.5vw, 118px); line-height: 0.9; letter-spacing: -0.045em; margin: 0 0 36px; color: #f4f4f4;">let's work<br>together</h2>
-      <p data-reveal="up" style="font-size: 16px; line-height: 1.6; color: #9a9a9a; max-width: 500px; margin: 0 0 44px;">building a game and need someone for the systems side? message me on discord. i take short or long-term work, usually with partial payment upfront, and i stay on for fixes.</p>
+      <div data-reveal="up" style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13.5px; color: #8f8f8f; margin-bottom: 22px; transform: rotate(-0.8deg); transform-origin: left center;">last thing</div>
+      <h2 data-reveal="up" style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(46px, 8.5vw, 118px); line-height: 0.9; letter-spacing: -0.045em; margin: 0 0 36px; color: #f4f4f4;">got a game?<br>lets talk</h2>
+      <p data-reveal="up" style="font-size: 16px; line-height: 1.6; color: #9a9a9a; max-width: 500px; margin: 0 0 44px;">building a game and need someone to script it? message me on discord. i take short or long-term work, usually with partial payment upfront and i stay on for fixes.</p>
 
-      <div data-reveal="up" style="display: flex; flex-wrap: wrap; gap: 28px; margin-bottom: 52px; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
-        <span style="color: #d8d8d8;">[<span style="color: #f4f4f4;">x</span>] short-term</span>
-        <span style="color: #d8d8d8;">[<span style="color: #f4f4f4;">x</span>] long-term</span>
-        <span style="color: #d8d8d8;">[<span style="color: #f4f4f4;">x</span>] partial upfront</span>
-        <span style="color: #5a5a5a;">[ ] % revenue</span>
-      </div>
+      <div data-reveal="up" style="font-family: 'Archivo', sans-serif; font-size: 15px; color: #8f8f8f; margin: -22px 0 40px; display: flex; align-items: baseline; gap: 9px;">its <span style="color: #e2e2e2; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 17px;">{{ time }}</span> in romania right now, {{ awakeNote }}</div>
 
       <div data-reveal="up" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
         <a href="https://discord.com/users/983737321713172520" target="_blank" rel="noopener noreferrer" data-magnetic="0.32" data-cursor="OPEN ↗" style="background: #f4f4f4; color: #0a0a0a; padding: 19px 34px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s;" style-hover="transform: translate(-3px,-3px); box-shadow: 7px 7px 0 rgba(255,255,255,0.22);">MESSAGE ME ON DISCORD <span>→</span></a>
@@ -362,8 +361,7 @@
 
   <footer style="padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1);">
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #666;">
-      <span>© {{ year }} kometa, Roblox systems developer</span>
-      <span style="display: flex; align-items: center; gap: 16px;"><a href="https://discord.com/users/983737321713172520" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗" style="color: #888; text-decoration: none;" style-hover="color: #f4f4f4;">discord ↗</a><span style="color: #444; font-variant-numeric: tabular-nums;" data-clock2>{{ time }}</span></span>
+      <span style="color: #4a4a4a;">:)</span>
     </div>
   </footer>
 
@@ -372,11 +370,10 @@
 <script type="text/x-dc" data-dc-script data-props="{
   &quot;$preview&quot;: { &quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900 },
   &quot;showGrain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot; },
-  &quot;cursorFx&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot; },
-  &quot;startMuted&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot; }
+  &quot;cursorFx&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot; }
 }">
 class Component extends DCLogic {
-  state = { time: '', paletteOpen: false, paletteQuery: '', paletteSel: 0, muted: true, filter: 'All', loaded: {}, copied: false };
+  state = { time: '', awake: true, paletteOpen: false, paletteQuery: '', paletteSel: 0, muted: true, filter: 'All', loaded: {}, copied: false };
   rootRef = React.createRef();
   heroWordRef = React.createRef();
   paletteInputRef = React.createRef();
@@ -385,15 +382,16 @@ class Component extends DCLogic {
   discordId = '983737321713172520';
 
   systemsData = [
-    { name: "Anti-Cheat Systems", description: "exploit detection that catches cheaters without flagging normal players" },
-    { name: "Combat Systems", description: "m1s, combos, blocking, and abilities. PvP that feels responsive" },
+    { name: "Combat & PvP", description: "m1s, combos, blocking, and abilities. PvP that feels responsive" },
+    { name: "Anti-Cheat", description: "exploit detection that catches cheaters without flagging normal players" },
     { name: "Custom Physics", description: "simulations and interactions that behave predictably" },
     { name: "Parkour & Movement", description: "wall-running, vaulting, and movement that stays smooth" },
-    { name: "Sports Games", description: "physics-driven, competitive, and built to be replayable" },
-    { name: "Water & Sailing", description: "boat physics and waves that hold up under load" },
+    { name: "UI & Frontend", description: "menus, HUDs and shops, scripted from your designs" },
+    { name: "Backend & Data", description: "DataStores, saving, and the logic that keeps a game running" },
+    { name: "Full Games", description: "start-to-finish builds, from prototype to a shippable game" },
     { name: "Discord Integration", description: "logging, webhooks, and cross-platform hooks" },
     { name: "Round-Based Matchmaking", description: "lobbies, team balancing, and the full match loop" },
-    { name: "Custom Solutions", description: "have something specific in mind? ask and i'll tell you if i can do it" },
+    { name: "Custom Requests", description: "have something specific in mind? ask and i'll tell you if i can do it" },
   ];
 
   projectsData = [
@@ -411,7 +409,7 @@ class Component extends DCLogic {
     { title: "Realistic Sea", category: "Physics", description: "an infinite ocean built with editable meshes, using LOD to keep framerate stable at a distance.", features: ["Infinite ocean", "Wave simulation", "LOD optimization", "Performance focused"], videoId: "0lccDFrBXF4" },
   ];
 
-  heroWords = ["combat systems", "anti-cheat", "custom physics", "whole games", "movement systems"];
+  heroWords = ["combat", "anti-cheat", "physics", "whole games", "frontend", "backend"];
 
   componentDidMount() {
     this.tick();
@@ -420,7 +418,7 @@ class Component extends DCLogic {
     try {
       const m = localStorage.getItem('kometa_muted');
       if (m !== null) this.setState({ muted: m === '1' });
-      else this.setState({ muted: this.props.startMuted ?? true });
+      else this.setState({ muted: true });
     } catch (e) {}
     this._firstGesture = () => {
       this.ensureAudio();
@@ -486,8 +484,18 @@ class Component extends DCLogic {
   pad(n) { return String(n).padStart(2, '0'); }
   tick() {
     const d = new Date();
-    const p = (n) => String(n).padStart(2, '0');
-    this.setState({ time: `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}` });
+    let t, h24;
+    try {
+      t = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Bucharest', hour12: true, hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(d).toLowerCase().replace(/\s+/g, ' ');
+      h24 = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', hour12: false, hour: '2-digit' }).format(d), 10);
+    } catch (e) {
+      const p = (n) => String(n).padStart(2, '0');
+      h24 = d.getHours();
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      t = h12 + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ' ' + (h24 < 12 ? 'am' : 'pm');
+    }
+    // sleeps roughly 3am to 1pm
+    this.setState({ time: t, awake: h24 >= 13 || h24 < 3 });
   }
 
   // ---------- hero rotating word ----------
@@ -512,7 +520,7 @@ class Component extends DCLogic {
     try { this._ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
   }
   sfx(type) {
-    if (this.state.muted || !this._ac) return;
+    return; // ui blips removed
     const ac = this._ac; const now = ac.currentTime;
     const cfg = type === 'click' ? { f: 200, d: 0.055, v: 0.05, t: 'square' }
       : type === 'open' ? { f: 540, d: 0.09, v: 0.045, t: 'sine' }
@@ -613,7 +621,6 @@ class Component extends DCLogic {
       { label: 'Contact', hint: 'section', _run: () => this.go('#contact') },
       { label: 'Message me on Discord', hint: 'open', _run: () => { this.closePalette(); window.open(this.discordUrl, '_blank'); } },
       { label: 'Copy Discord ID', hint: 'copy', _run: () => { this.copyId(); this.closePalette(); } },
-      { label: this.state.muted ? 'Turn sound on' : 'Turn sound off', hint: 'toggle', _run: () => { this.toggleMute(); this.closePalette(); } },
       { label: 'Combat only', hint: 'work', _run: () => { this.setFilter('Combat'); this.go('#work'); } },
       { label: 'Physics only', hint: 'work', _run: () => { this.setFilter('Physics'); this.go('#work'); } },
       { label: 'Systems only', hint: 'work', _run: () => { this.setFilter('Systems'); this.go('#work'); } },
@@ -629,6 +636,9 @@ class Component extends DCLogic {
     if (!(this.props.cursorFx ?? true)) return;
     if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
     const root = this.root(); if (!root) return;
+    document.body.setAttribute('data-cursorfx', '');
+    this._cleanups = this._cleanups || [];
+    this._cleanups.push(() => document.body.removeAttribute('data-cursorfx'));
     const ring = root.querySelector('[data-cursor-ring]');
     const dot = root.querySelector('[data-cursor-dot]');
     const label = root.querySelector('[data-cursor-label]');
@@ -654,10 +664,7 @@ class Component extends DCLogic {
         const txt = hit.getAttribute('data-cursor');
         this._ringScale = txt ? 1.4 : 1.9;
         ring.style.background = txt ? 'transparent' : '#fff';
-        if (label) {
-          if (txt) { label.textContent = txt; label.style.opacity = '1'; }
-          else { label.style.opacity = '0'; }
-        }
+        if (label) label.style.opacity = '0';
       }
     };
     const out = (e) => {
@@ -820,13 +827,9 @@ class Component extends DCLogic {
   initHeader() {
     const root = this.root(); if (!root) return;
     const nav = root.querySelector('[data-nav]');
-    const avail = root.querySelector('[data-avail]');
-    const clock = root.querySelector('[data-clock]');
     const apply = () => {
       const w = window.innerWidth;
       if (nav) nav.style.display = w >= 780 ? 'flex' : 'none';
-      if (avail) avail.style.display = w >= 1080 ? 'inline-flex' : 'none';
-      if (clock) clock.style.display = w >= 1080 ? 'inline-block' : 'none';
     };
     apply();
     window.addEventListener('resize', apply);
@@ -989,8 +992,6 @@ class Component extends DCLogic {
         cy = ((e.clientY - r.top) / r.height) * 100;
       }
       this.chainsawFx(wrap, cx, cy);
-      const sl = this.root() && this.root().querySelector('[data-speedlines]');
-      if (sl) { sl.style.opacity = '1'; clearTimeout(this._slT); this._slT = setTimeout(() => { sl.style.opacity = '0.62'; }, 620); }
     };
     slot.addEventListener('pointerdown', rev);
     this._cleanups = this._cleanups || [];
@@ -1102,7 +1103,7 @@ class Component extends DCLogic {
       root.appendChild(t);
     }
     const bars = '<span data-eq style="display:inline-flex;align-items:flex-end;gap:2px;height:14px;"><i style="width:3px;background:#0a0a0a;animation:eq 0.7s ease-in-out infinite;height:40%;"></i><i style="width:3px;background:#0a0a0a;animation:eq 0.7s ease-in-out infinite .18s;height:90%;"></i><i style="width:3px;background:#0a0a0a;animation:eq 0.7s ease-in-out infinite .34s;height:60%;"></i></span>';
-    t.innerHTML = bars + '<span>now playing · ' + title + ' — tap to stop</span>';
+    t.innerHTML = bars + '<span>now playing · ' + title + ' · tap to stop</span>';
     void t.offsetWidth;
     t.style.opacity = '1';
     t.style.transform = 'translateX(-50%) translateY(0)';
@@ -1261,7 +1262,7 @@ class Component extends DCLogic {
       trailGeo.attributes.aAlpha.needsUpdate = true;
     };
 
-    let visW = 20, home = new THREE.Vector3(6, -0.2, -4), far = new THREE.Vector3(-1, 0.6, -13);
+    let visW = 20, ballScale = 1, home = new THREE.Vector3(6, -0.2, -4), far = new THREE.Vector3(-1, 0.6, -13);
     const resize = () => {
       const w = section.clientWidth, h = section.clientHeight;
       if (!w || !h) return;
@@ -1270,7 +1271,40 @@ class Component extends DCLogic {
       const visH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI / 180) / 2);
       visW = visH * camera.aspect;
       // sit further away (negative z) and a touch off-center-right
-      home.set(visW * 0.30, -0.2, -4);
+      // on narrow / mobile screens the text spans full width, so drop the ball
+      // to bottom-centre (into the extra padding below the CTA) to avoid overlap.
+      if (w < 760) {
+        // pixel-accurate placement: park the ball fully BELOW the content,
+        // centred, with the section padded just enough to fit it.
+        const distBall = camera.position.z + 4;                    // ball plane is z=-4
+        const visHBall = 2 * distBall * Math.tan((camera.fov * Math.PI / 180) / 2);
+        ballScale = 0.62;                                          // smaller ball on phones
+        ball.scale.setScalar(ballScale);
+        const k = (2 * R * ballScale) / visHBall;                  // ball diameter as fraction of section height
+        const inner = section.querySelector('div[style*="max-width"]');
+        const secTop = section.getBoundingClientRect().top;
+        const contentBottom = inner ? (inner.getBoundingClientRect().bottom - secTop) : h * 0.6;
+        const gapTop = 28, gapBottom = 36;
+        // solve total height so the ball (k*H px tall) fits under the content
+        const H = (contentBottom + gapTop + gapBottom) / (1 - k);
+        const pad = Math.max(120, Math.round(H - contentBottom));
+        if (Math.abs(section.__mobilePad - pad) > 2 || section.__mobilePad === undefined) {
+          section.__mobilePad = pad;
+          section.style.setProperty('padding-bottom', pad + 'px', 'important');
+        }
+        const hh = section.clientHeight;
+        const radPx = (k * hh) / 2;
+        const cy = contentBottom + gapTop + radPx;                 // ball centre in px from section top
+        home.set(0, (0.5 - cy / hh) * visHBall, -4);
+      } else {
+        if (section.__mobilePad !== undefined) {
+          section.__mobilePad = undefined;
+          section.style.removeProperty('padding-bottom');
+        }
+        ballScale = 1;
+        ball.scale.setScalar(1);
+        home.set(visW * 0.30, -0.2, -4);
+      }
       // deep park spot BEHIND the text after a post ricochet — left-of-centre and far back
       far.set(-visW * 0.08, 0.6, -14);
     };
@@ -1301,7 +1335,7 @@ class Component extends DCLogic {
       const w = section.clientWidth, h = section.clientHeight;
       hv.copy(ball.position).project(camera);
       const cx = (hv.x * 0.5 + 0.5) * w, cy = (-hv.y * 0.5 + 0.5) * h;
-      hv.set(ball.position.x, ball.position.y + R, ball.position.z).project(camera);
+      hv.set(ball.position.x, ball.position.y + R * ballScale, ball.position.z).project(camera);
       const rad = Math.abs(cy - ((-hv.y * 0.5 + 0.5) * h)) * 1.04;
       hit.style.left = cx + 'px'; hit.style.top = cy + 'px';
       hit.style.width = hit.style.height = (rad * 2) + 'px';
@@ -1331,7 +1365,7 @@ class Component extends DCLogic {
         const ramp = this._landedAt ? Math.min(1, (now - this._landedAt) / 700) : 1;
         ball.position.set(home.x, home.y + Math.sin(el * 1.1) * 0.18 * ramp, home.z);
         ball.rotation.y += this._spin; ball.rotation.x = Math.sin(el * 0.5) * 0.12 * ramp;
-        ball.scale.setScalar(this._bScale);
+        ball.scale.setScalar(this._bScale * ballScale);
       } else {
         const k = this._kick;
         const ms = now - k.t0;
@@ -1348,7 +1382,7 @@ class Component extends DCLogic {
           // brutal spin that bleeds off with the deceleration
           const sp = 0.95 * (1 - e * 0.8) + 0.05;
           ball.rotation.z -= sp; ball.rotation.x += sp * 0.55; ball.rotation.y += sp * 0.35;
-          ball.scale.setScalar(1);
+          ball.scale.setScalar(ballScale);
           // build the ribbon from the SMOOTH analytic trajectory (uniform samples of the bezier).
           // fixed-length trail whose TAIL follows the ball; over the final stretch the length
           // tapers to 0 so the tail catches the head and the whole trail whooshes off-screen
@@ -1400,7 +1434,7 @@ class Component extends DCLogic {
             ball.position.set(x, ph.y, zFar);
             // rotation.x stays FROZEN through the whole sequence — the only motion is the
             // linearly-decaying z spin above (the fresh spawned ball resets x below)
-            ball.scale.setScalar(1); ballMat.opacity = 1;
+            ball.scale.setScalar(ballScale); ballMat.opacity = 1;
           } else if (rMs < T1 + RESTB) {
             // dead ball: sits on the ground far away, spin still bleeding off slowly
             ball.position.set(stopX, home.y, zFar);
@@ -1416,13 +1450,13 @@ class Component extends DCLogic {
             const s = 1 - Math.pow(1 - st, 3);
             ball.position.set(home.x, home.y, home.z);
             ballMat.opacity = s;
-            ball.scale.setScalar(0.2 + 0.8 * s);
+            ball.scale.setScalar((0.2 + 0.8 * s) * ballScale);
             ball.rotation.x = 0;
           } else {
             this._kick = null;
             this._landedAt = now;
             ball.position.set(home.x, home.y, home.z);
-            ballMat.opacity = 1; ball.scale.setScalar(1);
+            ballMat.opacity = 1; ball.scale.setScalar(ballScale);
             trail.visible = false; path = [];
           }
         } else if (k.outcome === 'goal') {
@@ -1441,20 +1475,20 @@ class Component extends DCLogic {
             const s = 1 - Math.pow(1 - st, 3);
             ball.position.set(home.x, home.y, home.z);
             ballMat.opacity = s;
-            ball.scale.setScalar(0.2 + 0.8 * s);
+            ball.scale.setScalar((0.2 + 0.8 * s) * ballScale);
             ball.rotation.x = 0;
           } else {
             this._kick = null;
             this._landedAt = now;
             ball.position.set(home.x, home.y, home.z);
-            ballMat.opacity = 1; ball.scale.setScalar(1);
+            ballMat.opacity = 1; ball.scale.setScalar(ballScale);
             trail.visible = false; path = [];
           }
         } else {
           this._kick = null;
           this._landedAt = now;
           ballMat.opacity = 1;
-          ball.scale.setScalar(1);
+          ball.scale.setScalar(ballScale);
           trail.visible = false; path = [];
         }
       }
@@ -1507,93 +1541,42 @@ class Component extends DCLogic {
       this._score = (this._score || 0) + 1;
       const rect = section.getBoundingClientRect();
       const cx = rect.width * 0.5, cy = rect.height * 0.42;
-      // brutal screen quake
       if (inner) {
         inner.style.animation = 'none'; void inner.offsetWidth;
-        inner.style.animation = 'csQuakeBig 0.85s cubic-bezier(.36,.07,.19,.97) both';
+        inner.style.animation = 'csQuakeBig 0.55s cubic-bezier(.36,.07,.19,.97) both';
         inner.addEventListener('animationend', () => { inner.style.animation = ''; }, { once: true });
       }
-      // double blast flash (whole section goes white, then snaps back)
+      // faint bloom, nothing like the old white-out
       const flash = document.createElement('div');
-      flash.style.cssText = 'position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 38%, transparent 60%);animation:csFlash 0.4s ease-out forwards;';
+      flash.style.cssText = 'position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(255,255,255,0.22), transparent 46%);animation:csFlash 0.42s ease-out forwards;';
       section.appendChild(flash);
-      setTimeout(() => flash.remove(), 420);
-      // explosion shock rings
-      [0, 90, 190, 300].forEach((delay, i) => {
-        const ring = document.createElement('div');
-        const size = 260 + i * 60;
-        ring.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + size + 'px;height:' + size + 'px;z-index:7;pointer-events:none;border-radius:50%;border:' + (6 - i) + 'px solid rgba(244,244,244,' + (0.95 - i * 0.18) + ');animation:csGoalRing 0.85s cubic-bezier(.12,.75,.25,1) forwards;animation-delay:' + delay + 'ms;';
-        section.appendChild(ring);
-        setTimeout(() => ring.remove(), 950 + delay);
-      });
-      // radial speed-line burst (manga energy lines shooting out)
-      const L = 30;
-      for (let i = 0; i < L; i++) {
-        const ang = (360 / L) * i + (Math.random() * 8 - 4);
-        const line = document.createElement('div');
-        const len = 140 + Math.random() * 190;
-        line.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + len + 'px;height:' + (2 + Math.random() * 3) + 'px;z-index:7;pointer-events:none;transform-origin:left center;background:linear-gradient(90deg, rgba(244,244,244,.95), rgba(244,244,244,0));border-radius:2px;--a:' + ang + 'deg;--r0:80px;--r1:' + (240 + Math.random() * 200) + 'px;animation:csGoalZip ' + (0.5 + Math.random() * 0.3) + 's cubic-bezier(.15,.75,.25,1) forwards;';
-        section.appendChild(line);
-        setTimeout(() => line.remove(), 950);
-      }
-      // shrapnel shards
-      const N = 50;
-      for (let i = 0; i < N; i++) {
-        const ang = (360 / N) * i + (Math.random() * 10 - 5);
-        const dist = 240 + Math.random() * 340;
-        const w = 4 + Math.random() * 7, h = 4 + Math.random() * 6;
-        const part = document.createElement('div');
-        part.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:' + w + 'px;height:' + h + 'px;z-index:7;pointer-events:none;background:#f4f4f4;border-radius:1px;--a:' + ang + 'deg;--d:' + dist + 'px;animation:csGoalPart ' + (0.65 + Math.random() * 0.4) + 's cubic-bezier(.15,.7,.25,1) forwards;';
-        section.appendChild(part);
-        setTimeout(() => part.remove(), 1150);
-      }
-      // manga impact-burst panel — layered rotated rounded squares (classic comic-panel trick,
-      // no clip-path) so the white text on top always has clean solid-black contrast, regardless
-      // of the white shockwave/shrapnel/rings sitting behind it.
-      const burst = document.createElement('div');
-      burst.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;width:0;height:0;z-index:8;pointer-events:none;animation:csBurstIn .5s cubic-bezier(.16,.84,.44,1) both;';
-      [0, 23, -17, 41].forEach((rot, i) => {
-        const size = 620 - i * 46;
-        const sq = document.createElement('div');
-        const tex = i === 0 ? 'background:#0b0b0d radial-gradient(rgba(244,244,244,.14) 1.6px, transparent 1.8px) 0 0/9px 9px;' : 'background:#0b0b0d;';
-        sq.style.cssText = 'position:absolute;left:' + (-size / 2) + 'px;top:' + (-size / 2) + 'px;width:' + size + 'px;height:' + size + 'px;border-radius:26px;' + tex + 'transform:rotate(' + rot + 'deg);box-shadow:0 26px 80px rgba(0,0,0,.55);';
-        burst.appendChild(sq);
-      });
-      section.appendChild(burst);
-      setTimeout(() => { burst.style.animation = 'csFadeOut .3s ease-in forwards'; }, 1650);
-      setTimeout(() => burst.remove(), 2000);
-      // GOAL text — sits on the burst panel, guaranteed contrast regardless of what's behind it
-      const big = document.createElement('div');
-      big.textContent = 'GOAL!!';
-      big.style.cssText = "position:absolute;left:" + cx + "px;top:" + cy + "px;transform:translate(-50%,-50%) rotate(-2deg);z-index:9;pointer-events:none;font-family:'Archivo',sans-serif;font-weight:900;font-size:min(15vw,180px);letter-spacing:-.03em;line-height:.82;color:#f7f7f7;text-shadow:0 0 50px rgba(255,255,255,.3),6px 6px 0 rgba(0,0,0,.55);white-space:nowrap;animation:csGoalTextPop .55s cubic-bezier(.16,.84,.44,1) .08s both;";
-      section.appendChild(big);
-      setTimeout(() => { big.style.animation = 'csFadeOut .3s ease-in forwards'; }, 1650);
-      setTimeout(() => big.remove(), 2000);
-      try { const b = this._sfx && this._sfx['goal.mp3']; const s = b ? b.cloneNode() : new Audio('goal.mp3'); s.volume = 0.9; s.play().catch(() => {}); } catch (e) {}
+      setTimeout(() => flash.remove(), 440);
+      // beat 1 — the word
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;transform:translate(-50%,-50%);z-index:9;pointer-events:none;text-align:center;animation:csGoalMin .5s cubic-bezier(.2,.85,.25,1) both;';
+      const word = document.createElement('div');
+      word.textContent = 'goal';
+      word.style.cssText = "font-family:'Archivo',sans-serif;font-weight:900;font-size:min(8.5vw,104px);letter-spacing:-.045em;line-height:.9;color:#f6f6f6;";
+      wrap.appendChild(word);
+      section.appendChild(wrap);
+      setTimeout(() => { wrap.style.animation = 'csFadeOut .32s ease-in forwards'; }, 1600);
+      setTimeout(() => wrap.remove(), 1960);
+      try { const b = this._sfx && this._sfx['goal.mp3']; const s = b ? b.cloneNode() : new Audio('goal.mp3'); s.volume = 0.8; s.play().catch(() => {}); } catch (e) {}
 
-      // ...exactly 2s later, the running score slams in on a HUD scoreboard plate
+      // beat 2 — score lands 2s in, on the audio
       const score = this._score;
       setTimeout(() => {
         const plate = document.createElement('div');
-        plate.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;transform:translate(-50%,-50%);z-index:9;pointer-events:none;text-align:center;background:#0b0b0d;border:2px solid #f4f4f4;border-radius:10px;padding:26px 58px 32px;box-shadow:0 24px 70px rgba(0,0,0,.6);animation:csPanelIn .5s cubic-bezier(.16,.84,.44,1) both;';
+        plate.style.cssText = 'position:absolute;left:' + cx + 'px;top:' + cy + 'px;transform:translate(-50%,-50%);z-index:9;pointer-events:none;text-align:center;animation:csGoalMin .45s cubic-bezier(.2,.85,.25,1) both;';
         const label = document.createElement('div');
-        label.textContent = 'SCORE';
-        label.style.cssText = "font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(11px,1.3vw,15px);letter-spacing:.55em;color:#f4f4f4;opacity:.65;margin-bottom:10px;text-indent:.55em;";
+        label.textContent = 'score';
+        label.style.cssText = "font-family:'Archivo',sans-serif;font-weight:600;font-size:13px;letter-spacing:.24em;color:#8f8f8f;margin-bottom:12px;text-indent:.24em;";
         const num = document.createElement('div');
-        num.textContent = score + ' – 0';
-        num.style.cssText = "font-family:'Archivo',sans-serif;font-weight:900;font-size:min(11vw,130px);line-height:.85;color:#f7f7f7;";
+        num.textContent = score + ' \u2013 0';
+        num.style.cssText = "font-family:'Archivo',sans-serif;font-weight:900;font-size:min(7.5vw,90px);line-height:.88;letter-spacing:-.04em;color:#f6f6f6;font-variant-numeric:tabular-nums;";
         const bar = document.createElement('div');
-        bar.style.cssText = 'height:4px;width:100%;margin:18px auto 0;background:#f4f4f4;transform-origin:left center;animation:csScoreBar .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:.2s;';
+        bar.style.cssText = 'height:1px;width:100%;margin:16px 0 0;background:rgba(244,244,244,.3);transform-origin:left center;animation:csScoreBar .45s cubic-bezier(.2,.9,.25,1) .14s both;';
         plate.appendChild(label); plate.appendChild(num); plate.appendChild(bar);
-        // corner HUD brackets
-        [['0', '0', '0 2px 0 0'], ['100%', '0', '0 0 0 2px'], ['0', '100%', '2px 0 0 0'], ['100%', '100%', '0 0 2px 0']].forEach((c, i) => {
-          const bx = document.createElement('div');
-          const bordSides = i === 0 ? 'border-top:2px solid #f4f4f4;border-left:2px solid #f4f4f4;' : i === 1 ? 'border-top:2px solid #f4f4f4;border-right:2px solid #f4f4f4;' : i === 2 ? 'border-bottom:2px solid #f4f4f4;border-left:2px solid #f4f4f4;' : 'border-bottom:2px solid #f4f4f4;border-right:2px solid #f4f4f4;';
-          const off = i === 0 ? 'left:-14px;top:-14px;' : i === 1 ? 'right:-14px;top:-14px;' : i === 2 ? 'left:-14px;bottom:-14px;' : 'right:-14px;bottom:-14px;';
-          bx.style.cssText = 'position:absolute;width:22px;height:22px;' + off + bordSides;
-          plate.appendChild(bx);
-        });
-        plate.style.position = 'absolute';
         section.appendChild(plate);
         setTimeout(() => { plate.style.animation = 'csFadeOut .4s ease-in forwards'; setTimeout(() => plate.remove(), 420); }, 1700);
       }, 2000);
@@ -2348,13 +2331,11 @@ class Component extends DCLogic {
       heroWordRef: this.heroWordRef,
       dotCanvasRef: this.dotCanvasRef,
       paletteInputRef: this.paletteInputRef,
-      time: this.state.time || '00:00:00',
+      time: this.state.time || '12:00:00 am',
+      awakeNote: this.state.awake === false ? 'so im almost definitely asleep' : 'so im probably up',
       year: new Date().getFullYear(),
       showGrain: this.props.showGrain ?? true,
       cursorFx,
-      muted: this.state.muted,
-      soundIcon: this.state.muted ? 'sfx off' : 'sfx on',
-      muteLabel: this.state.muted ? 'UNMUTE' : 'MUTE',
       paletteOpen: this.state.paletteOpen,
       paletteQuery: this.state.paletteQuery,
       paletteResults,
