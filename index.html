@@ -147,12 +147,12 @@
 
         <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: clamp(20px, 2.9vw, 34px); letter-spacing: -0.02em; color: #cfcfcf; margin: 22px 0 0;">I build <span ref="{{ heroWordRef }}" style="color: #f4f4f4; border-bottom: 3px solid rgba(255,255,255,0.35);">combat</span><span style="display: inline-block; width: 0.5ch; height: 1em; background: #f6f6f6; margin-left: 4px; vertical-align: -3px; animation: blink 1.1s step-end infinite;"></span> for Roblox</div>
 
-        <p style="font-size: clamp(15px, 1.5vw, 17px); line-height: 1.62; color: #a2a2a2; max-width: 460px; margin: 26px 0 34px; font-weight: 500;">Hey, I'm kometa. I've been scripting on Roblox for over 5 years now. Combat, physics, anti-cheat, UI, backend or a full game from scratch, i can pretty much build whatever your game needs. I keep everything modular and readable so its easy to maintain and hand off later.</p>
+        <p style="font-size: clamp(15px, 1.5vw, 17px); line-height: 1.62; color: #a2a2a2; max-width: 460px; margin: 26px 0 34px; font-weight: 500;">Hi I'm kometa, I've been scripting on Roblox for over 5 years now. I've made combat systems, anti cheats, full games, etc. I can build pretty much anything your game needs. I like to use a modular framework (as in, one local &amp; one server script, while everything else sits in modules)</p>
 
         <div style="display: flex; gap: 36px; margin-bottom: 40px; flex-wrap: wrap;">
-          <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-count="5">5</span>+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">YEARS SCRIPTING</div></div>
-          <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;">$<span data-count="20">20</span></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">PER HOUR</div></div>
+          <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-count="6">6</span>+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">YEARS SCRIPTING</div></div>
           <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-count="15">15</span>+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px;">PROJECTS SHIPPED</div></div>
+          <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #f4f4f4;"><span data-visits>{{ visitsText }}</span>+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-top: 8px; display: flex; align-items: center; gap: 7px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #f4f4f4; animation: glowPulse 2.4s ease-in-out infinite;"></span>VISITS CONTRIBUTED TO</div></div>
         </div>
 
         <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
@@ -170,6 +170,36 @@
             <img id="hero-chainsaw" src="chainsaw.png" alt="chainsaw devil" data-cursor="REV IT" draggable="false" style="position: relative; z-index: 1; display: block; width: 146%; margin-top: -8%; margin-left: -4%; margin-right: -38%; cursor: pointer; user-select: none; -webkit-user-drag: none; -webkit-mask-image: linear-gradient(180deg, #000 64%, transparent 97%), linear-gradient(90deg, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 64%, transparent 97%), linear-gradient(90deg, #000 88%, transparent 100%); mask-composite: intersect; will-change: transform; transition: filter .3s;" style-hover="filter: brightness(1.12) contrast(1.05);">
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" style="padding: 10px 0 0; position: relative;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 30px;">
+      <div data-reveal="up" style="display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px;">
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 13.5px; color: #8f8f8f; transform: rotate(-1.1deg); transform-origin: left center;">games i've contributed to ↘</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; display: flex; align-items: center; gap: 7px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #f4f4f4; animation: glowPulse 2.4s ease-in-out infinite;"></span>LIVE FROM ROBLOX</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 820px), 1fr)); gap: 18px;">
+        <sc-for list="{{ games }}" as="g" hint-placeholder-count="1">
+          <a href="{{ g.url }}" target="_blank" rel="noopener noreferrer" data-cursor="PLAY ↗" data-reveal="up" style="display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); color: #f4f4f4; text-decoration: none; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, border-color .22s;" style-hover="transform: translate(-3px,-3px); box-shadow: 6px 6px 0 rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3);">
+            <div style="position: relative; aspect-ratio: 16 / 9; background: #161616; overflow: hidden; border-right: 1px solid rgba(255,255,255,0.12);">
+              <img src="{{ g.thumb }}" alt="{{ g.name }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+              <div style="position: absolute; left: 10px; top: 10px; background: #0a0a0a; color: #f4f4f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; padding: 5px 8px; display: flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #f4f4f4;"></span>{{ g.playing }} PLAYING</div>
+            </div>
+            <div style="padding: 28px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-width: 0;">
+              <div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #777; margin-bottom: 8px;">{{ g.creator }}</div>
+                <div style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(26px, 3.2vw, 42px); line-height: 0.98; letter-spacing: -0.03em; text-wrap: pretty; overflow-wrap: anywhere;">{{ g.name }}</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px;">
+                <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 28px; line-height: 1;">{{ g.visits }}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #777; margin-top: 6px;">VISITS</div></div>
+                <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 28px; line-height: 1;">{{ g.favorites }}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #777; margin-top: 6px;">FAVORITES</div></div>
+                <div><div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 28px; line-height: 1;">{{ g.third }}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #777; margin-top: 6px;">{{ g.thirdLabel }}</div></div>
+              </div>
+            </div>
+          </a>
+        </sc-for>
       </div>
     </div>
   </section>
@@ -456,8 +486,8 @@ class Component extends DCLogic {
       this.initTimeStop();
       this.initEgg();
       this.initScramble();
-      this.initSpark();
       this.initRestat();
+      this.initVisits();
       this.initSpotlight();
       this.initScrollFX();
       this.initSphere();
@@ -736,10 +766,10 @@ class Component extends DCLogic {
         const dur = 1000, t0 = performance.now();
         const step = (now) => {
           const p = Math.min(1, (now - t0) / dur);
-          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          el.textContent = this.fmtCount(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
           if (p < 1) requestAnimationFrame(step);
         };
-        el.textContent = '0'; requestAnimationFrame(step);
+        el.textContent = this.fmtCount(el, 0); requestAnimationFrame(step);
       });
     }, { threshold: 0.6 });
     els.forEach((el) => this._cio.observe(el));
@@ -1025,15 +1055,6 @@ class Component extends DCLogic {
   chainsawFx(wrap, cx, cy) {
     const px = (cx == null ? 69 : cx);
     const py = (cy == null ? 40 : cy);
-    for (let i = 0; i < 2; i++) {
-      const ring = document.createElement('div');
-      ring.style.cssText = 'position:absolute;left:' + px + '%;top:' + py + '%;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid rgba(244,244,244,0.5);border-radius:50%;transform:scale(0.3);opacity:0.7;pointer-events:none;z-index:2;transition:transform .62s cubic-bezier(.2,.8,.2,1),opacity .62s;';
-      wrap.appendChild(ring);
-      void ring.offsetWidth;
-      const scale = 3 + i * 1.7;
-      setTimeout(() => { ring.style.transform = 'scale(' + scale + ')'; ring.style.opacity = '0'; }, 10 + i * 80);
-      setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 760 + i * 80);
-    }
     const stars = ['✦', '✦', '✧'];
     stars.forEach((ch, i) => {
       const s = document.createElement('div');
@@ -2243,12 +2264,70 @@ class Component extends DCLogic {
       const enter = () => {
         const target = parseInt(el.getAttribute('data-count'), 10) || 0;
         const dur = 620, t0 = performance.now();
-        const step = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+        const step = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = this.fmtCount(el, Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
         el.textContent = '0'; requestAnimationFrame(step);
       };
       el.addEventListener('mouseenter', enter);
       this._cleanups.push(() => el.removeEventListener('mouseenter', enter));
     });
+  }
+
+  // ---------- live visits tracker ----------
+  // Add every Roblox place ID you've contributed to here.
+  static GAME_IDS = ['124216119978534'];
+  // Popular ones shown as cards under the hero (subset of GAME_IDS).
+  static FEATURED_IDS = ['124216119978534'];
+  fmtCount(el, v) {
+    if (el && !el.hasAttribute('data-visits')) return String(v);
+    return this.compact(v);
+  }
+  compact(v) {
+    if (v >= 1e9) return (v / 1e9).toFixed(v >= 1e10 ? 0 : 1).replace(/\.0$/, '') + 'B';
+    if (v >= 1e6) return (v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (v >= 1e3) return (v / 1e3).toFixed(v >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K';
+    return String(v);
+  }
+  async fetchGames(ids) {
+    try {
+      const r = await fetch('/api/games?ids=' + ids.join(','), { cache: 'no-store' });
+      if (r.ok) { const j = await r.json(); if (Array.isArray(j.games)) return j.games; }
+    } catch (e) {}
+    // fallback (preview / no serverless): public CORS proxy of the Roblox API
+    const J = async (u) => (await fetch(u)).json();
+    const unis = await Promise.all(ids.map((id) => J('https://apis.roproxy.com/universes/v1/places/' + id + '/universe').then((j) => j.universeId).catch(() => null)));
+    const uids = unis.filter(Boolean).join(',');
+    const [g, v, t] = await Promise.all([
+      J('https://games.roproxy.com/v1/games?universeIds=' + uids),
+      J('https://games.roproxy.com/v1/games/votes?universeIds=' + uids).catch(() => ({ data: [] })),
+      J('https://thumbnails.roproxy.com/v1/games/multiget/thumbnails?universeIds=' + uids + '&size=768x432&format=Png&countPerUniverse=1').catch(() => ({ data: [] })),
+    ]);
+    return ids.map((pid, i) => {
+      const u = unis[i]; const d = (g.data || []).find((x) => x.id === u); if (!d) return null;
+      const vo = (v.data || []).find((x) => x.id === u) || {}; const th = (t.data || []).find((x) => x.universeId === u);
+      return { placeId: pid, name: d.name, creator: d.creator && d.creator.name, visits: d.visits || 0, playing: d.playing || 0, favorites: d.favoritedCount || 0, maxPlayers: d.maxPlayers || 0, up: vo.upVotes || 0, down: vo.downVotes || 0, thumb: th && th.thumbnails && th.thumbnails[0] && th.thumbnails[0].imageUrl };
+    }).filter(Boolean);
+  }
+  async initVisits() {
+    const root = this.root(); if (!root) return;
+    const el = root.querySelector('[data-visits]');
+    const ids = [...new Set([...Component.GAME_IDS, ...Component.FEATURED_IDS])];
+    let list = [];
+    try { list = await this.fetchGames(ids); } catch (e) { return; }
+    const feat = Component.FEATURED_IDS.map((id) => list.find((x) => String(x.placeId) === id)).filter(Boolean);
+    const vTotal = list.filter((x) => Component.GAME_IDS.includes(String(x.placeId))).reduce((a, x) => a + x.visits, 0);
+    this.setState({ visitsText: vTotal ? this.compact(vTotal) : '—', games: feat.map((x) => ({
+      url: 'https://www.roblox.com/games/' + x.placeId,
+      name: x.name, creator: (x.creator || '').toUpperCase(), thumb: x.thumb || '',
+      visits: this.compact(x.visits), favorites: this.compact(x.favorites), playing: x.playing.toLocaleString('en-US'),
+      third: (x.up + x.down) ? Math.round((x.up / (x.up + x.down)) * 100) + '%' : String(x.maxPlayers || '—'),
+      thirdLabel: (x.up + x.down) ? 'LIKED' : 'SERVER SIZE',
+    })) });
+    const v = list.filter((x) => Component.GAME_IDS.includes(String(x.placeId))).reduce((a, x) => a + x.visits, 0);
+    if (!el || !v) return;
+    el.setAttribute('data-count', String(v));
+    const run = (dur) => { const t0 = performance.now(); const st = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = this.compact(Math.round(v * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+    requestAnimationFrame(() => run(1400));
+    el.addEventListener('mouseenter', () => run(620));
   }
 
   // ---------- scroll-reactive marquee + velocity skew ----------
@@ -2327,6 +2406,8 @@ class Component extends DCLogic {
     const feat = allProjects[0];
 
     return {
+      games: this.state.games || [],
+      visitsText: this.state.visitsText || '—',
       rootRef: this.rootRef,
       heroWordRef: this.heroWordRef,
       dotCanvasRef: this.dotCanvasRef,
